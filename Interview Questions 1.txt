@@ -1,0 +1,259 @@
+1.Item category, Item category determination
+ans: an Item Category defines how a line item in a sales document behaves.
+it determines whether the item is relevant for delivery, billing, pricing, or inventory management. It is determined by sales document type +Item Category +Higher-level item category +usage.
+ 
+ 
+2.Schedule line category, Schedule line category determination
+ans:  Schedule Line Category defines how the system handles delivery scheduling for a sales order item.it governs how and when a product will be delivered to the customer. It is determined by Item Category + MRP type
+ 
+3.Shipping point, Shipping point determination
+ans: Shipping Point is the organizational unit responsible for processing deliveries. It represents the physical location from which goods are shipped to customers. It is determined by shipping condition from customer master+ loading group from material master+ delivering plant from sales order
+ 
+4.Plant, Plant determination
+ans: It represents a physical location where materials are produced, stored, or from which goods and services are provided. It is determined by CMIR, Customer master data, Material master data
+ 
+5.Storage location ,Storage location determination
+ans: It represents a physical or logical subdivision of a plant where materials are stored. It is determined by Plant+ shipping point+ storage condition.
+ 
+6.Sales document type
+ans: It defines the structure and behavior of sales documents such as quotations, sales orders, contracts, and credit/debit memos
+ 
+7.Sales area
+ans: a Sales Area is an organizational unit that defines the structure for sales transactions. It is combination of Sales organization, distribution channel, Division.
+ 
+8.CMIR
+ans: CMIR stands for Customer-Material Info Record in SAP. It is a master data record that stores information specific to the relationship between a customer and a material.
+ 
+9.Org elements
+ans: In SAP, Organizational Elements (or Organizational Units) are the building blocks that define the structure of a company within the system.
+Key elements include Client, Company code, Sales org, distribution channel, division, sales area, plant, shipping point, storage location.
+ 
+10.Consignment process
+ans: It is the where goods are stored at the customer’s premises but ownership remains with company until they are actually consumed or sold.
+It consists of four types:
+1.Consignment Fill up [KB]:- Goods are delivered to the customer’s consignment stock but ownership remains with the company.
+2.Consignment Issue [KE]:- When the customer consumes or sells the goods, they are issued from consignment stock.
+3.Consignment Pick-Up [KA]:- Goods are returned from the customer’s consignment stock back to the company.
+4.Consignment Returns [KR]:- Used when the customer returns goods that were already issued.
+ 
+ 
+11.PGI and PGR
+ans: PGI stands for POST GOODS ISSUE, when it is executed stock quantity decreases, Cost of goods sold increases, ownership changes to customer.
+     PGR stands for POST GOODS RECEIPT, when it is executed stock quantity increases, COGS decreases, ownership changes to company.
+ 
+12.Credit memo and debit memo
+ans: In Credit memo company pays back or reduce the amount to the customer.
+     In Debit memo Customer pays to the customer.
+ 
+13.What is return process
+ans: Return Process is used when a customer sends goods back to the company after delivery.
+ 
+14.What is account group in customer master
+ans: Account Group is a classification tool used in the Customer Master to control how customer records are created and maintained.
+ 
+15.What is partner function
+ans:  Partner Functions define the roles that business partners play in a sales transaction. 
+- Sold-to Party (SP): The customer who places the order.
+- Ship-to Party (SH): The customer or location where goods are delivered.
+- Payer (PY): The partner responsible for making payment.
+- Bill-to Party (BP): The partner who receives the invoice.
+ 
+16.Which is the mandatory partner function which we cannot change it?
+ans: The Sold-to Party (SP) is the mandatory partner function in SAP SD that cannot be changed or removed.
+ 
+17.Plant is assigned to which combination?
+ans: a plant is assigned to a sales organization and distribution channel combination.
+ 
+18.Sales org is uniquely assigned to one company code
+ans: Yes, a Sales Organization is uniquely assigned to one Company Code. A company code can have multiple sales organizations but sales organization can't have multiple company codes.
+ 
+19.Multiple dist.ch can be assigned to one sales org
+ans:  Yes, multiple distribution channels can be assigned to a single Sales Organization. Since, Distribution Channel defines how products or services reach customers whereas sales organization is central unit responsible for sales activities.
+ 
+ 
+20.Multiple division can be assigned to one sales org
+ans: Yes, multiple divisions can be assigned to a single Sales Organization. Since, Division represents a product line or a group of products
+ 
+21.Material master will be assigned to one division
+ans: Yes, material master is always assigned to a single division.
+ 
+22. Customers can be assigned to multiple sales area
+ans: Yes, customers can be assigned to multiple sales areas.Since a customer may buy different products (divisions) through different channels, the same customer master can be extended to multiple sales areas.
+ 
+23.What is sales office and sales group
+A Sales Office is a geographical location or regional branch of a company. It is responsible for managing sales activities in a specific area. 
+
+A Sales Group is a team of salespeople within a sales office. It is used to divide responsibilities among sales employees based on products, customers,  and it helps in monitoring individual or team performance.
+
+
+24. What is sales organization, dist.ch and division?
+
+Sales organization: A Sales Organization is the highest-level organizational unit in sales. It is responsible for the sale and distribution of goods and services, including pricing, billing, and customer contracts. All sales documents such as sales orders, deliveries, and invoices are created with reference to a sales organization.
+
+Dist Channel: A Distribution Channel represents the method through which products reach the customer. Examples include direct sales, retail, wholesale, or online sales.
+
+Division: A Division represents a product line.It is used to group similar products and allows companies to manage sales, reporting, and pricing based on different product types, such as electronics, food, or services.
+
+
+25.What is storage location
+
+A Storage Location is an organizational unit in inventory management that represents a physical place where materials are stored within a plant, such as a warehouse, store room, or yard. It helps in tracking stock quantity and inventory movements at a detailed level.
+
+
+26.What is the standard cycle?
+
+The Standard Cycle refers to the end-to-end business process flow in SAP SD, starting from inquiry quotation and receiving a customer order and ending with billing and payment. It represents how a typical sales transaction is executed in a system.
+
+27.What is inquiry and quotation?
+
+inquiry:An Inquiry is a pre-sales non-binding document created when a customer requests information about products or services, such as price, availability, or delivery dates.
+
+A Quotation is a formal sales document issued to a customer in response to an inquiry or directly, specifying price, quantity, delivery date, and validity period. It represents an binding offer from the company to the customer.
+
+28.What is the standard order type of inquiry, quotation, and sales order?
+
+Inquiry - IN
+Quotation - QT
+Sales order - OR
+
+29.What is the order type for delivery and invoice?
+
+Document type
+Delivery - LF
+Invoice (Billing) - F2
+
+30.What are the basic SD tables?
+
+Sales order 
+VBAK Header data
+VBAP Item data
+VBPA Partners in sales order
+VBKD Sales district data
+VBEP Data related to line items, delivery line
+
+Billing document :
+VBRK header data
+VBRP Item data
+
+
+Shipping :
+VTTK Shipment header
+VTTP Shipment item
+VTTS Stage in transport
+VTSP Stage in transport per shipment item
+VTPA Shipment partners
+VEKP Handling Unit - Header Table
+VEPO Packing: Handling Unit Item (Contents)
+
+Delivery :
+LIKP Delivery header
+LIPS Delivery item
+
+Pricing :
+
+KONH Conditions header
+KONP Conditions items
+KONV Procedure ( billing doc or sales order)
+
+contracts :
+VEDA Contract data
+
+
+31.What are the basic tcodes?
+Ans. va01 for create and va02 for change and va03 for display
+
+32.Give some examples for reports? 
+Ans.VA05 sales order report, 
+vf05n -invoice report, 
+VL06 for delivery report,
+MM60 material report,
+VCUST customer report, 
+VA45 contract report
+VA35 scheduling agreement report.
+
+
+33.What is the difference between quotation and sales order?
+
+A Quotation is a legally binding offer given to a customer.
+Sales Order is a confirmed and executable business document that triggers delivery, billing, and accounting processes.
+
+34.What is incoterms?
+Incoterms are standard trade terms published by the International Chamber of Commerce (ICC) that define the responsibilities of the seller and buyer in international and domestic trade.
+
+
+35.What is terms of payment?
+
+Terms of Payment define the conditions under which a customer must pay an invoice, including payment due dates, cash discount percentages, and discount periods. They specify when and how much the customer needs to pay after billing.
+
+
+36.Functions and objectives of Sales org?
+
+Functions
+1. Manages all the sales, ordering, billing and Shipping of goods and services
+2. Integrates modules such FI,CO,MM, and PP
+3. Responsible for complete O2C process.
+Objectives
+1. Ensures company's products and services are available to customers
+2. Keep track of sales transactions
+
+ 
+37.What are the types of material?
+ans: Types of materials include:
+1.Finished goods : FERT
+2.Raw Materials : ROH
+3.Semi-Finished Goods: HALB
+4.Packaging Materials : VERP
+5.Services : DIEN
+6.Returnable Packaging : LEIH
+ 
+38.What are the views available in material master?
+ans: Basic data, Classification view, Sales Organization data 1&2, Sales General/plant view, Sales text view, MRP views, Accounting data, Costing data, Plant and storage data.
+ 
+39.What are the SD views in material master?
+ans: sales org data1, sales org data 2, sales general/plant data, sales text.
+ 
+40.How is pricing procedure is determined?
+ans: A pricing procedure is condition types that the system uses to determine the final price of a product or service in a sales document.It is determined by Sales Area[sales organization + Distribution Channel + Division] + Customer Pricing Procedure from customer master + Document Pricing Procedure from document type
+ 
+ 
+41.What is the tcode for pricing condition record
+ans: VK11 to create, VK12 for change, VK13 for display.
+ 
+42.Give example for pricing condition type?
+ans: PR00 - Base price of material, K004 - Material discount, K007 - Customer discount.
+ 
+43.Give example of discount condition type
+ans: K004 - Material discount, K005 - Customer discount, K007 - Customer group discount
+ 
+44.Give example for tax condition type
+ans: MWST - Standard Output tax, UTX1 - State-specific tax, JTX1 - Central exise duty, MWAS - Cash discount tax.
+ 
+45.Revenue account, Revenue account determination
+ans: A Revenue Account is a G/L account in Financial Accounting (FI) where the system posts the revenue generated from sales transactions. It is determined by Application + condition type [KOFI] + Chart of Accounts + Sales Organization + Account Assignment Group[Customer] + Account Assignment Group[Material] + Account key --> VKOA  
+ 
+46.What is number range ? VN01
+ans: a number range is a predefined interval of numbers for uniquely identifying master data and transactional documents.
+ 
+47.What is movement type?
+ans: Movement type in Materials Management (MM) defines the type of material movement in or out of inventory.
+561 - posting goods into inventory [initial stock entry] 
+101 - Vendor to company
+601 - Plant to Customer 
+651 - Returns
+ 
+48.What is header division and item division?
+ans: The header division is the division maintained at the sales order header level. It takes the division from the customer master record. The header division is used for determining the sales area.
+ 
+- The item division is the division maintained at the sales order item level. It takes the division from the material master record. The item division is used for pricing, discounts, and revenue account determination at the item level.
+ 
+49.What is customer pricing procedure?
+ans: - It is a setting in the customer master record that defines how pricing should be handled for that customer. It represents the customer’s classification for pricing purposes.
+ 
+50.What is document pricing procedure?
+ans: - it is a setting in the sales document type that defines how pricing should be handled for that particular type of sales document.
+ 
+ 
+51.What is partner determination?
+ans: Partner Determination is the process that identifies and assigns the different business partners involved in a sales transaction.
+ 
+ 
